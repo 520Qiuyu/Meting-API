@@ -665,11 +665,6 @@ export const adminRoutes = (app) => {
         const result = await store.setQishuiSignerUrl(body?.url, c.get('username'))
         return c.json(result, result.success ? 200 : 400)
     })
-    app.put('/admin/config/loudness-service', authMiddleware, adminMiddleware, async (c) => {
-        const body = await c.req.json()
-        const result = await store.setLoudnessServiceUrl(body?.url, c.get('username'))
-        return c.json(result, result.success ? 200 : 400)
-    })
     app.put('/admin/config/fm-priority', authMiddleware, adminMiddleware, async (c) => {
         const body = await c.req.json()
         const result = await store.setFmPriorityCookie(body?.platform, body?.cookieId, c.get('username'))

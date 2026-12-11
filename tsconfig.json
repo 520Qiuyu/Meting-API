@@ -1,0 +1,43 @@
+{
+  // 迁移期基线：允许 .js/.ts 共存，先把工具链跑通，再逐文件改名。
+  // 每迁完一批文件就把 checkJs 打开，最后再收紧 strict。
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "moduleDetection": "force",
+
+    "types": ["node"],
+
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+
+    "strict": false,
+    "noImplicitAny": false,
+    "useUnknownInCatchVariables": false,
+
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+
+    "isolatedModules": false,
+    "verbatimModuleSyntax": true,
+
+    // Node 原生 type stripping 的要求：import 必须带真实扩展名（.ts），
+    // 且只能用可擦除语法（禁 enum / namespace / 参数属性）。
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "app.js",
+    "serve.js",
+    "src/**/*",
+    "scripts/**/*"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

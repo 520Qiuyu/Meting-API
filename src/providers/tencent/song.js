@@ -1,5 +1,5 @@
 import { changeUrlQuery } from "./util.js"
-import config from "../../config.js"
+import config from "../../config.ts"
 import { buildUrlPayload } from "../../quality.js"
 
 /**

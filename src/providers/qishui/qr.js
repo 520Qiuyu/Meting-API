@@ -1,5 +1,5 @@
-import crypto from 'crypto-browserify'
-import { Buffer } from 'buffer/index.js'
+import crypto from 'node:crypto'
+import { Buffer } from 'node:buffer'
 import QRCode from 'qrcode'
 import { closeQishuiSignerSession, readQishuiSecurityAsset, requestQishuiSession, signQishuiRequest } from './signer.js'
 

@@ -1,5 +1,5 @@
-import crypto from 'crypto-browserify'
-import { Buffer } from 'buffer/index.js'
+import crypto from 'node:crypto'
+import { Buffer } from 'node:buffer'
 
 
 const iv = Buffer.from('0102030405060708')

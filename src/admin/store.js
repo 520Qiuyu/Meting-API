@@ -1,19 +1,9 @@
-import { get_runtime } from '../util.js'
 import { validateCookie as validateCookieOnline } from './cookie-validator.js'
-import config from '../config.js'
+import config from '../config.ts'
 import { getQualityRequirement } from '../quality.js'
-
-const runtime = get_runtime()
-
-const isServerRuntime = ['node', 'deno', 'bun'].includes(runtime)
-
-let fs, path, nodeCrypto
-
-if (isServerRuntime && runtime === 'node') {
-    fs = await import('fs')
-    path = await import('path')
-    nodeCrypto = await import('crypto')
-}
+import fs from 'node:fs'
+import path from 'node:path'
+import nodeCrypto from 'node:crypto'
 
 const DATA_DIR = globalThis?.process?.env?.DATA_DIR || './data'
 const COOKIES_FILE = 'cookies.json'
@@ -202,19 +192,17 @@ class DataStore {
 
     async init() {
         if (this.initialized) return
-        
-        if (isServerRuntime && runtime === 'node') {
-            try {
-                if (!fs.existsSync(DATA_DIR)) {
-                    fs.mkdirSync(DATA_DIR, { recursive: true })
-                }
-                this.initCookieEncryptionKey()
-                await this.loadFromFile()
-            } catch (e) {
-                console.log('DataStore init:', e.message)
+
+        try {
+            if (!fs.existsSync(DATA_DIR)) {
+                fs.mkdirSync(DATA_DIR, { recursive: true })
             }
+            this.initCookieEncryptionKey()
+            await this.loadFromFile()
+        } catch (e) {
+            console.log('DataStore init:', e.message)
         }
-        
+
         if (this.users.size === 0) {
             const username = String(config.ADMIN_USERNAME || 'admin').trim() || 'admin'
             const password = String(config.ADMIN_PASSWORD || 'admin123')
@@ -253,7 +241,7 @@ class DataStore {
     }
 
     initCookieEncryptionKey() {
-        if (runtime !== 'node' || this.cookieEncryptionKey) return
+        if (this.cookieEncryptionKey) return
         const configured = globalThis?.process?.env?.METING_COOKIE_ENCRYPTION_KEY
         if (configured) {
             const key = this.parseCookieEncryptionKey(configured)
@@ -315,7 +303,6 @@ class DataStore {
     }
 
     saveCookiesFile() {
-        if (runtime !== 'node') return
         const encrypted = {}
         for (const [id, cookie] of this.cookies) {
             encrypted[id] = {
@@ -331,7 +318,6 @@ class DataStore {
     }
 
     async loadFromFile() {
-        if (runtime !== 'node') return
         
         try {
             const cookiesPath = path.join(DATA_DIR, COOKIES_FILE)
@@ -405,7 +391,6 @@ class DataStore {
     }
 
     async saveToFile() {
-        if (runtime !== 'node') return
         
         try {
             this.saveCookiesFile()
@@ -1242,7 +1227,6 @@ class DataStore {
             monitorEnabled: this.config.monitorEnabled || false,
             monitorInterval: this.config.monitorInterval || 60,
             qishuiSignerUrl: this.config.qishuiSignerUrl || null,
-            loudnessServiceUrl: this.config.loudnessServiceUrl || null,
             fmPriorityCookieIds: { ...(this.config.fmPriorityCookieIds || {}) },
         }
     }
@@ -1270,18 +1254,6 @@ class DataStore {
         await this.addLog('config_update', `更新汽水签名接口地址: ${value || '已清空'}`, operator)
         await this.saveToFile()
         return { success: true, data: { qishuiSignerUrl: value || null } }
-    }
-    getLoudnessServiceUrl() {
-        return this.config.loudnessServiceUrl || ''
-    }
-
-    async setLoudnessServiceUrl(url, operator = 'system') {
-        const value = String(url || '').trim().replace(/\/+$/, '')
-        if (value && !/^https?:\/\//i.test(value)) return { success: false, error: '响度服务地址必须是 http 或 https URL' }
-        this.config.loudnessServiceUrl = value || null
-        await this.addLog('config_update', `更新响度辅助服务地址: ${value || '已清空'}`, operator)
-        await this.saveToFile()
-        return { success: true, data: { loudnessServiceUrl: value || null } }
     }
     getWebhookConfig() {
         return {

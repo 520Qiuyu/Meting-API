@@ -53,45 +53,10 @@ const getPathFromURL = (url, strict = true) => {
   return result;
 };
 
-export const get_runtime = () => {
-
-  if (globalThis?.process?.env?.RUNTIME) {
-    return globalThis?.process?.env?.RUNTIME
-  }
-
-  if (globalThis?.Deno !== undefined) {
-    return 'deno'
-  }
-
-  if (globalThis?.Bun !== undefined) {
-    return 'bun'
-  }
-
-  if (typeof globalThis?.WebSocketPair === 'function') {
-    return 'cloudflare'
-  }
-
-  if (globalThis?.fastly !== undefined) {
-    return 'fastly'
-  }
-
-  if (typeof globalThis?.EdgeRuntime === 'string') {
-    return 'vercel'
-  }
-
-  if (globalThis?.process?.release?.name === 'node') {
-    return 'node'
-  }
-
-  if (globalThis?.__lagon__ !== undefined) {
-    return 'lagon'
-  }
-
-  return 'other'
-}
+/** 本项目只支持 Node 运行时；保留该函数是为了调用方与首页展示的兼容 */
+export const get_runtime = () => 'node'
 
 export const get_url = (ctx) => {
-  const runtime = get_runtime()
   const rawPath = getPathFromURL(ctx.req.url.split('?')[0])
 
   // 子路径反代（如 /meting）可选手动指定完整对外基址
@@ -117,7 +82,6 @@ export const get_url = (ctx) => {
   if (!req_url.startsWith('http')) {
     req_url = `${forwardedProto === 'https' ? 'https' : 'http'}://${req_url}`
   }
-  if (runtime === 'vercel') req_url = req_url.replace('http://', 'https://')
   return req_url
 }
 

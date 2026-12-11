@@ -1,4 +1,4 @@
-import config from "../../config.js"
+import config from "../../config.ts"
 import { get_song_url } from "./song.js"
 import { changeUrlQuery } from "./util.js"
 

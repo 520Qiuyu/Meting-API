@@ -37,13 +37,13 @@
 | 🎧 音质选择 | 支持标准、极高、无损、Hi-Res、母带等多档音质 |
 | 🌊 私人漫游 | 支持网易云、QQ、汽水和酷狗的推荐内容获取 |
 | 🛠️ 管理后台 | Cookie 管理、扫码登录、自动续期、定时监测、Webhook、2FA 与多用户 |
-| 🚀 灵活部署 | 支持 Node.js、Deno、Docker 与 Vercel 等部署方式 |
+| 🚀 灵活部署 | 支持 Node.js 直跑与 Docker 部署 |
 
 ## 🚀 快速开始
 
 ### 环境要求
 
-- Node.js `>= 18`
+- Node.js `>= 22.18`（需要原生 TypeScript 类型擦除）
 - npm
 
 ### 本地运行
@@ -52,7 +52,7 @@
 git clone https://github.com/qq01-hub/Meting-API.git
 cd Meting-API
 npm install
-npm run start:node
+npm start
 ```
 
 启动后可访问：
@@ -79,19 +79,6 @@ docker run -d \
   --mount type=bind,source=/opt/meting-api/data,target=/app/data \
   w3126197382/meting-api:latest
 ```
-### [OpenMusic-Meting-Api 响度辅助服务](https://github.com/qq01-hub/OpenMusic-Meting-Api-Audio-Loudness)
-
-OpenMusic-Meting-Api 是独立的音频响度分析辅助服务。
-
-可在管理后台“监测设置”中配置服务地址。配置后，`type=url` 会分析标准音质响度，同时保留用户请求的实际音质；服务异常时继续使用平台返回值。
-
-接口地址示例：
-
-```bash
-LOUDNESS_SERVICE_URL=http://localhost:3100/analyze
-```
-
-Docker 网络中可使用：`http://meting-api-audio-loudness:3100/analyze`
 
 ## 📡 API 一览
 

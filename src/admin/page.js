@@ -1123,17 +1123,6 @@ const getAdminHtml = () => `<!DOCTYPE html>
                         </form>
                     </div>
                     <div class="card">
-                        <div class="card-header"><span class="card-title">音频响度辅助服务</span></div>
-                        <form id="loudnessServiceForm" style="max-width: 600px;">
-                            <div class="form-group">
-                                <label>响度接口地址</label>
-                                <input type="url" id="loudnessServiceUrl" placeholder="http://meting-api-audio-loudness:3100/analyze">
-                                <small>填写辅助项目的 /analyze 地址；留空则使用平台返回的响度。</small>
-                            </div>
-                            <button type="submit" class="btn btn-primary">保存响度地址</button>
-                        </form>
-                    </div>
-<div class="card">
                         <div class="card-header"><span class="card-title">Webhook通知设置</span></div>
                         <form id="webhookForm" style="max-width: 600px;">
                             <div class="form-group">
@@ -1712,7 +1701,6 @@ const getAdminHtml = () => `<!DOCTYPE html>
                 document.getElementById('openmusicAuthSection').style.display = '';
                 document.getElementById('openmusicAuthEnabled').checked = res.data?.openmusicAuthEnabled !== false;
                 document.getElementById('qishuiSignerUrl').value = res.data?.qishuiSignerUrl || '';
-                document.getElementById('loudnessServiceUrl').value = res.data?.loudnessServiceUrl || '';
             }
         };
 
@@ -2655,13 +2643,6 @@ const getAdminHtml = () => `<!DOCTYPE html>
             const url = document.getElementById('qishuiSignerUrl').value.trim();
             const res = await api('/admin/config/qishui-signer', { method: 'PUT', body: JSON.stringify({ url }) });
             if (res?.success) showToast('汽水签名地址已保存');
-            else showToast(res?.error || '保存失败', 'error');
-        });
-        document.getElementById('loudnessServiceForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const url = document.getElementById('loudnessServiceUrl').value.trim();
-            const res = await api('/admin/config/loudness-service', { method: 'PUT', body: JSON.stringify({ url }) });
-            if (res?.success) showToast('响度辅助服务地址已保存');
             else showToast(res?.error || '保存失败', 'error');
         });
         document.getElementById('monitorForm').addEventListener('submit', async (e) => {

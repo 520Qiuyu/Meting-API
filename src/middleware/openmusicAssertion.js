@@ -1,5 +1,5 @@
 import crypto from 'crypto'
-import { Buffer } from 'buffer/index.js'
+import { Buffer } from 'node:buffer'
 
 
 const seenNonces = new Map()

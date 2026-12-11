@@ -1,5 +1,5 @@
 import crypto from 'crypto'
-import { Buffer } from 'buffer/index.js'
+import { Buffer } from 'node:buffer'
 import { get_public_base } from '../../util.js'
 
 const WEB_UA = 'LunaPC/3.3.0(359450208)'
@@ -251,8 +251,6 @@ const DISK_CACHE_TTL_MS = 6 * 60 * 60 * 1000
 let cacheBytes = 0
 
 const diskCacheDir = (() => {
-    const runtime = globalThis?.process?.release?.name === 'node' || globalThis?.Bun !== undefined
-    if (!runtime) return ''
     const base = String(globalThis?.process?.env?.DATA_DIR || './data').trim() || './data'
     return `${base.replace(/\\/g, '/').replace(/\/+$/, '')}/qishui-audio-cache`
 })()
