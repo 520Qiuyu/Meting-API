@@ -1,0 +1,1 @@
+export type AppPlatform = "qishui" | "netease" | "tencent" | "kugou";

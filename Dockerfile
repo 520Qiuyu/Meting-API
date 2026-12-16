@@ -30,4 +30,4 @@ ENTRYPOINT ["/app/docker-entrypoint.sh"]
 
 EXPOSE ${PORT}
 
-CMD ["node", "/app/serve.js"]
+CMD ["node", "/app/serve.ts"]

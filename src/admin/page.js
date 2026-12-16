@@ -1203,7 +1203,7 @@ const getAdminHtml = () => `<!DOCTYPE html>
                         </div>
                         <div class="table-container">
                             <table class="table">
-                                <thead><tr><th>时间</th><th>级别</th><th>分类</th><th>方法</th><th>路径</th><th>平台</th><th>账号</th><th>状态</th><th>错误响应</th></tr></thead>
+                                <thead><tr><th>时间</th><th>级别</th><th>分类</th><th>方法</th><th>路径</th><th>IP</th><th>耗时</th><th>平台</th><th>账号</th><th>状态</th><th>请求参数</th><th>响应</th></tr></thead>
                                 <tbody id="apiLogsList"></tbody>
                             </table>
                         </div>
@@ -1268,17 +1268,6 @@ const getAdminHtml = () => `<!DOCTYPE html>
                                     <input type="password" id="confirmPassword" required>
                                 </div>
                                 <button type="submit" class="btn btn-primary">修改密码</button>
-                            </form>
-                        </div>
-
-                        <div class="card settings-section" id="openmusicAuthSection">
-                            <h4>OpenMusic 授权</h4>
-                            <form id="openmusicAuthForm">
-                                <div class="form-group">
-                                    <label class="checkbox-label"><input type="checkbox" id="openmusicAuthEnabled" aria-describedby="openmusicAuthHelp" checked> 启用 OpenMusic 授权校验</label>
-                                    <small id="openmusicAuthHelp">默认开启，校验 OpenMusic 断言、签名及防重放参数<br>关闭后不校验 OpenMusic 参数，但仍需有效的 API Token，请仅在可信环境中关闭<br>保存后立即生效，无需重启</small>
-                                </div>
-                                <button type="submit" class="btn btn-primary">保存授权设置</button>
                             </form>
                         </div>
 
@@ -1643,6 +1632,10 @@ const getAdminHtml = () => `<!DOCTYPE html>
             return new Date(timestamp).toLocaleString('zh-CN');
         };
 
+        const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+
         const getPlatformName = (platform) => {
             return platform === 'netease' ? '网易云音乐' : platform === 'qishui' ? '汽水音乐' : platform === 'kugou' ? '酷狗音乐' : 'QQ音乐';
         };
@@ -1689,7 +1682,6 @@ const getAdminHtml = () => `<!DOCTYPE html>
                 currentUserRole = checkRes.data.role;
                 if (currentUserRole !== 'admin') {
                     document.getElementById('adminPathSection').style.display = 'none';
-                    document.getElementById('openmusicAuthSection').style.display = 'none';
                     return;
                 }
             }
@@ -1698,8 +1690,6 @@ const getAdminHtml = () => `<!DOCTYPE html>
                 if (res.data?.adminPath) {
                     document.getElementById('adminPathInput').value = res.data.adminPath;
                 }
-                document.getElementById('openmusicAuthSection').style.display = '';
-                document.getElementById('openmusicAuthEnabled').checked = res.data?.openmusicAuthEnabled !== false;
                 document.getElementById('qishuiSignerUrl').value = res.data?.qishuiSignerUrl || '';
             }
         };
@@ -1951,7 +1941,7 @@ const getAdminHtml = () => `<!DOCTYPE html>
             if (!res?.success) return;
             const tbody = document.getElementById('apiLogsList');
             if (!res.data.length) {
-                tbody.innerHTML = '<tr><td colspan="9" class="empty-state"><div class="empty-state-text">暂无接口错误日志</div></td></tr>';
+                tbody.innerHTML = '<tr><td colspan="12" class="empty-state"><div class="empty-state-text">暂无接口日志</div></td></tr>';
                 return;
             }
             const categoryNames = {
@@ -1961,18 +1951,40 @@ const getAdminHtml = () => `<!DOCTYPE html>
                 upstream: '上游请求',
                 account: '账号状态',
                 request: '请求错误',
+                access: '访问',
             };
-            tbody.innerHTML = res.data.map(log => '<tr>'
-                + '<td>' + formatDate(log.timestamp) + '</td>'
-                + '<td><span class="badge ' + (log.level === 'warning' ? 'badge-warning' : 'badge-error') + '">' + (log.level === 'warning' ? '警告' : '错误') + '</span></td>'
-                + '<td><span title="' + (log.code || '-') + '">' + (categoryNames[log.category] || log.category || '请求错误') + '</span><br><code>' + (log.code || '-') + '</code></td>'
-                + '<td>' + (log.method || '-') + '</td>'
-                + '<td><code>' + (log.path || '-') + '</code></td>'
-                + '<td>' + (log.platform || '-') + '</td>'
-                + '<td><code>' + (log.cookieId || '-') + '</code></td>'
-                + '<td>' + (log.status || '-') + '</td>'
-                + '<td style="max-width:520px;word-break:break-all;white-space:pre-wrap;">' + (log.error || '-') + '</td>'
-                + '</tr>').join('');
+            const levelBadges = {
+                error: ['badge-error', '错误'],
+                warning: ['badge-warning', '警告'],
+                info: ['badge-info', '正常'],
+            };
+            const formatParams = (log) => {
+                const parts = [];
+                if (log.query && Object.keys(log.query).length) parts.push('query: ' + JSON.stringify(log.query));
+                if (log.body !== undefined && log.body !== null && log.body !== '') {
+                    parts.push('body: ' + (typeof log.body === 'string' ? log.body : JSON.stringify(log.body)));
+                }
+                return parts.join('\\n');
+            };
+            tbody.innerHTML = res.data.map(log => {
+                const badge = levelBadges[log.level] || levelBadges.info;
+                const params = formatParams(log);
+                const result = log.error || log.response || '';
+                return '<tr>'
+                    + '<td>' + escapeHtml(formatDate(log.timestamp)) + '</td>'
+                    + '<td><span class="badge ' + badge[0] + '">' + badge[1] + '</span></td>'
+                    + '<td><span title="' + escapeHtml(log.code || '-') + '">' + escapeHtml(categoryNames[log.category] || log.category || '请求') + '</span><br><code>' + escapeHtml(log.code || '-') + '</code></td>'
+                    + '<td>' + escapeHtml(log.method || '-') + '</td>'
+                    + '<td><code>' + escapeHtml(log.path || '-') + '</code></td>'
+                    + '<td>' + escapeHtml(log.ip || '-') + '</td>'
+                    + '<td>' + (log.durationMs != null ? escapeHtml(log.durationMs) + 'ms' : '-') + '</td>'
+                    + '<td>' + escapeHtml(log.platform || '-') + '</td>'
+                    + '<td><code>' + escapeHtml(log.cookieId || '-') + '</code></td>'
+                    + '<td>' + escapeHtml(log.status || '-') + '</td>'
+                    + '<td style="max-width:320px;word-break:break-all;white-space:pre-wrap;">' + escapeHtml(params || '-') + '</td>'
+                    + '<td style="max-width:520px;word-break:break-all;white-space:pre-wrap;">' + escapeHtml(result || '-') + '</td>'
+                    + '</tr>';
+            }).join('');
         };
 
         const loadTokens = async () => {
@@ -2608,25 +2620,6 @@ const getAdminHtml = () => `<!DOCTYPE html>
             const res = await api('/admin/password', { method: 'PUT', body: JSON.stringify({ oldPassword, newPassword }) });
             if (res?.success) { showToast('密码已修改'); document.getElementById('changePasswordForm').reset(); }
             else showToast(res?.error || '修改失败', 'error');
-        });
-
-        document.getElementById('openmusicAuthForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const button = e.currentTarget.querySelector('button[type="submit"]');
-            const enabled = document.getElementById('openmusicAuthEnabled').checked;
-            button.disabled = true;
-            try {
-                const res = await api('/admin/config/openmusic-auth', { method: 'PUT', body: JSON.stringify({ enabled }) });
-                if (res?.success) {
-                    document.getElementById('openmusicAuthEnabled').checked = res.data.openmusicAuthEnabled;
-                    showToast('OpenMusic 授权设置已保存');
-                } else {
-                    showToast(res?.error || '保存失败', 'error');
-                    await loadConfig();
-                }
-            } finally {
-                button.disabled = false;
-            }
         });
 
         document.getElementById('adminPathForm').addEventListener('submit', async (e) => {

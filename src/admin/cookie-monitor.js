@@ -1,4 +1,4 @@
-import store from './store.js'
+import store from '../store/index.ts'
 import { validateCookie } from './cookie-validator.js'
 import { refreshTencentCookie, refreshTencentCookieByRefreshToken } from '../providers/tencent/refresh.js'
 const getPlatformName = (platform) => ({

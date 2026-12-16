@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import api from './api.js'
-import store, { selectCookieForQuality } from '../admin/store.js'
+import store from '../store/index.ts'
+import { selectCookieForQuality } from '../utils/store.ts'
 import Providers from '../providers/index.js'
 import { getTencentVerification } from '../providers/tencent/song.js'
 

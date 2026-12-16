@@ -1,7 +1,8 @@
 import Providers from "../providers/index.js"
 import { format as lyricFormat, get_url } from "../util.js"
 import { wrapQishuiPlayPayload } from "../providers/qishui/audio.js"
-import store, { selectRequestCookie } from "../admin/store.js"
+import store from "../store/index.ts"
+import { selectRequestCookie } from "../utils/store.ts"
 import { isValidQuality, getQualityName, buildUrlPayload } from "../quality.js"
 import { resolveQishuiSignerUrl } from './qishui-signer-config.js'
 import { parseNeteasePagination } from './netease-pagination.js'

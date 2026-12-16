@@ -34,8 +34,8 @@
     "erasableSyntaxOnly": true
   },
   "include": [
-    "app.js",
-    "serve.js",
+    "app.ts",
+    "serve.ts",
     "src/**/*",
     "scripts/**/*"
   ],

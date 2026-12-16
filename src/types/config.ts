@@ -16,8 +16,6 @@ export interface ConfigEnv {
 export interface OptionalEnv {
   /** 数据目录，缺省 ./data */
   DATA_DIR?: string
-  /** 运行时标识，缺省自动探测 */
-  RUNTIME?: string
   /** 网易电台分页间隔毫秒，缺省 400 */
   NETEASE_DJ_PAGE_DELAY_MS?: string
   /** 汽水远程签名服务地址 */

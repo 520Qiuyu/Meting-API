@@ -3,7 +3,7 @@
  * 测试随机选择和 SVIP 优先逻辑
  */
 
-import store from './src/admin/store.js'
+import store from './src/store/index.ts'
 
 console.log('=== Cookie 选择策略测试 ===\n')
 

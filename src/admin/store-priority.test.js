@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import store, { selectActiveCookie, selectFmCookie, selectCookieForQuality, selectRequestCookie } from './store.js'
+import store from '../store/index.ts'
+import { selectActiveCookie, selectFmCookie, selectCookieForQuality, selectRequestCookie } from '../utils/store.ts'
 
 const cookie = (note, userInfo = {}, updatedAt = 1) => ({ note, userInfo, updatedAt })
 

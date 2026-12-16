@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { Hono } from 'hono'
-import { adminRoutes } from './api.js'
-import store from './store.js'
+import adminRoutes from '../routes/admin/index.ts'
+import store from '../store/index.ts'
 import { get_song_url } from '../providers/tencent/song.js'
 import { startTencentVerification, getTencentVerificationFrame, sendTencentVerificationPointer } from '../providers/tencent/verification.js'
 
@@ -29,7 +29,7 @@ it('opens a Cookie-bound verification browser only for an authenticated admin', 
     vi.spyOn(store, 'validateToken').mockReturnValue(true)
     vi.spyOn(store.users, 'get').mockReturnValue({ role: 'admin' })
     const app = new Hono()
-    adminRoutes(app)
+    app.route('/admin', adminRoutes)
 
     expect((await app.request('/admin/cookies/tencent-verifications')).status).toBe(401)
     const response = await app.request('/admin/cookies/tencent-verifications', { headers: { 'X-Auth-Username': 'admin', 'X-Auth-Token': 'test' } })
@@ -67,7 +67,7 @@ it.each([104009, 104003])('keeps a live slider marker in the list and opens the 
     vi.spyOn(store, 'validateToken').mockReturnValue(true)
     vi.spyOn(store.users, 'get').mockReturnValue({ role: 'admin' })
     const app = new Hono()
-    adminRoutes(app)
+    app.route('/admin', adminRoutes)
     const headers = { 'X-Auth-Username': 'admin', 'X-Auth-Token': 'test' }
     expect((await (await app.request('/admin/cookies/tencent-verifications', { headers })).json()).data).toEqual([{ id: 'old-account', note: '', nickname: '', accountId: '998', songmid: '0010BrWk2SucQr', confirmed: true, urlErrorCount: 3, tencentSliderCount: 0, tencentCooldownUntil: cooldown }])
 
@@ -95,7 +95,7 @@ it.each([104009, 104003])('distinguishes missing challenge URLs from permission 
         .mockResolvedValueOnce({ json: async () => ({}) })
         .mockResolvedValueOnce({ json: async () => ({ req_0: { code, data: { midurlinfo: [{ result: code, purl: '' }] } } }) }))
     const app = new Hono()
-    adminRoutes(app)
+    app.route('/admin', adminRoutes)
 
     const response = await app.request('/admin/cookies/probe-account/verification/start', {
         method: 'POST', headers: { 'X-Auth-Username': 'admin', 'X-Auth-Token': 'test' },
@@ -129,7 +129,7 @@ it('hides a stale slider marker from the list and clears it when start finds no 
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     startTencentVerification.mockClear()
     const app = new Hono()
-    adminRoutes(app)
+    app.route('/admin', adminRoutes)
     const headers = { 'X-Auth-Username': 'admin', 'X-Auth-Token': 'test' }
     expect((await (await app.request('/admin/cookies/tencent-verifications', { headers })).json()).data).toEqual([])
 

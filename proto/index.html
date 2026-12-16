@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
+  <title>Meting 控制台 · Apple 风格原型</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
+  <!-- 图标库：所有图标均为内联 SVG symbol，离线可用 -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-cookie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="8.8" cy="9.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.2" cy="8.3" r=".8" fill="currentColor" stroke="none"/><circle cx="15.6" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.4" cy="14.7" r=".9" fill="currentColor" stroke="none"/><circle cx="12.7" cy="11.4" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.4a6 6 0 0 0-12 0c0 6.6-2.8 6.6-2.8 8.6h17.6c0-2-2.8-2-2.8-8.6Z"/><path d="M9.8 20.2a2.4 2.4 0 0 0 4.4 0"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.2" cy="15.8" r="3.8"/><path d="M10 13 19.5 3.5M15.2 7.8l2.8 2.8M12.6 10.4l2 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.2a5.5 5.5 0 0 1 3.7 5.8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 7h11M8.5 12h11M8.5 17h11"/><circle cx="4.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="4.4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.4" cy="17" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c2.5 2.4 3.8 5.4 3.8 8.8s-1.3 6.4-3.8 8.8c-2.5-2.4-3.8-5.4-3.8-8.8S9.5 5.6 12 3.2Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4 7.1 7.1 0 0 0 20 14.6Z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.5 15.5 4.2 4.2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.4"/><rect x="14" y="4" width="6" height="6" rx="1.4"/><rect x="4" y="14" width="6" height="6" rx="1.4"/><path d="M14 14h2.2v2.2H14zM17.8 14H20v2.2h-2.2zM14 17.8h2.2V20H14zM17.8 17.8H20V20h-2.2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-3.6L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.6 3.6L20 15"/><path d="M20 20v-5h-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5 2.8 20h18.4L12 3.5Z"/><path d="M12 9.5v4.5M12 17v.2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7M6.5 7l.8 12.2A2 2 0 0 0 9.3 21h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L18.2 9.8a2.2 2.2 0 0 0 0-3.1l-.9-.9a2.2 2.2 0 0 0-3.1 0L4 16v4Z"/><path d="m13.2 7.8 3 3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.2c0 4.2 2.8 7.6 7 9.6 4.2-2 7-5.4 7-9.6V6l-7-2.8Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10.5" rx="3"/><path d="M8 10V7.8a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h3"/><path d="m14 8 4 4-4 4M18 12H9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 10.8V16M12 8v.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0"/></symbol>
+  </svg>
+
+  <!-- ============ 控制台 ============ -->
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-scrim" data-action="close-sidebar"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="侧边栏">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.5 18.2V7l9-1.8v10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.8" cy="18.2" rx="2.9" ry="2.2" fill="currentColor"/><ellipse cx="15.8" cy="15.6" rx="2.9" ry="2.2" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Meting</span>
+          <span class="brand-sub"> 音乐接口控制台</span>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="控制台导航">
+        <div class="nav-group">
+          <p class="nav-label">工作台</p>
+          <button type="button" class="nav-item" data-section="dashboard" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg><span>仪表盘</span>
+          </button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">凭证</p>
+          <button type="button" class="nav-item" data-section="cookies">
+            <svg class="icon" aria-hidden="true"><use href="#i-cookie"></use></svg><span>Cookie 管理</span>
+          </button>
+          <button type="button" class="nav-item" data-section="monitor">
+            <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>Cookie 监测</span>
+          </button>
+          <button type="button" class="nav-item" data-section="tokens">
+            <svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg><span>API Token</span>
+          </button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">记录</p>
+          <button type="button" class="nav-item" data-section="logs">
+            <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><span>操作日志</span>
+          </button>
+          <button type="button" class="nav-item" data-section="apiLogs">
+            <svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg><span>接口日志</span>
+          </button>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">系统</p>
+          <button type="button" class="nav-item" data-section="users">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><span>用户管理</span>
+          </button>
+          <button type="button" class="nav-item" data-section="settings">
+            <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg><span>设置</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="connection">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>本地服务运行中</span>
+          <span class="connection-port">:5677</span>
+        </div>
+        <p class="prototype-note">Prototype · Apple 风格重设计</p>
+      </div>
+    </aside>
+
+    <div class="main-area" id="mainArea">
+      <header class="topbar">
+        <button type="button" class="icon-btn mobile-menu" data-action="open-sidebar" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <span class="crumb-root">控制台</span>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current" id="currentCrumb">仪表盘</span>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="segmented theme-switch" role="group" aria-label="外观">
+            <button type="button" class="theme-choice" data-theme-choice="auto" aria-label="跟随系统" title="跟随系统" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-auto"></use></svg></button>
+            <button type="button" class="theme-choice" data-theme-choice="light" aria-label="浅色外观" title="浅色外观" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></button>
+            <button type="button" class="theme-choice" data-theme-choice="dark" aria-label="深色外观" title="深色外观" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg></button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm logout-btn" data-action="logout">
+            <svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg><span>退出登录</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent" tabindex="-1">
+        <!-- ========== 仪表盘 ========== -->
+        <section class="view is-active" id="view-dashboard" data-view="dashboard" aria-labelledby="dashboardGreeting">
+          <div class="view-head">
+            <div class="view-heading">
+              <p class="eyebrow">概览</p>
+              <h1 class="greeting" id="dashboardGreeting">下午好，admin</h1>
+              <p class="view-desc" id="dashboardDesc">这是 Meting 服务今天的运行概览。</p>
+            </div>
+          </div>
+
+          <div class="stat-grid" aria-label="核心指标">
+            <article class="card stat-card">
+              <div class="stat-head">
+                <span class="icon-tile tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-cookie"></use></svg></span>
+                <span class="stat-label">Cookie 总数</span>
+              </div>
+              <div class="stat-value" id="statCookies">5</div>
+              <p class="stat-meta" id="statCookiesMeta">覆盖 4 个音乐平台</p>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-head">
+                <span class="icon-tile tone-green"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span class="stat-label">有效 Cookie</span>
+              </div>
+              <div class="stat-value" id="statValid">3</div>
+              <p class="stat-meta" id="statValidMeta">3 / 5 正在提供服务</p>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-head">
+                <span class="icon-tile tone-purple"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+                <span class="stat-label">用户总数</span>
+              </div>
+              <div class="stat-value" id="statUsers">3</div>
+              <p class="stat-meta" id="statUsersMeta">2 位管理员 · 1 位普通用户</p>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-head">
+                <span class="icon-tile tone-orange"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></span>
+                <span class="stat-label">操作记录</span>
+              </div>
+              <div class="stat-value" id="statLogs">126</div>
+              <p class="stat-meta" id="statLogsMeta">近 24 小时新增 18 条</p>
+            </article>
+          </div>
+
+          <div class="dash-grid">
+            <section class="card recent-card" aria-labelledby="recentTitle">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="recentTitle">最近操作</h2>
+                  <p class="card-sub">最近 5 条后台活动</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-section="logs">查看全部 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table recent-table">
+                  <thead><tr><th scope="col">时间</th><th scope="col">操作</th><th scope="col">详情</th><th scope="col">操作人</th></tr></thead>
+                  <tbody id="recentLogsBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="card status-card" aria-labelledby="serviceTitle">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="serviceTitle">服务状态</h2>
+                  <p class="card-sub">实时运行概况</p>
+                </div>
+                <span class="badge badge-success"><span class="badge-dot"></span>运行正常</span>
+              </div>
+              <div class="card-body status-body">
+                <div class="status-list" id="serviceStatusList"></div>
+              </div>
+              <div class="status-foot" id="serviceStatusFoot"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ========== Cookie 管理 ========== -->
+        <section class="view" id="view-cookies" data-view="cookies" aria-labelledby="cookiesTitle" hidden>
+          <div class="view-head">
+            <div class="view-heading">
+              <p class="eyebrow">凭证管理</p>
+              <h1 id="cookiesTitle">Cookie 管理</h1>
+              <p class="view-desc">管理各音乐平台的登录状态，随时验证、切换与恢复可用凭证。</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary" data-action="open-qr"><svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg>扫码登录</button>
+              <button type="button" class="btn btn-primary" data-action="open-cookie"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>添加 Cookie</button>
+            </div>
+          </div>
+
+          <div class="banner" id="tencentBanner" hidden>
+            <span class="icon-tile tone-orange"><svg class="icon" aria-hidden="true"><use href="#i-warning"></use></svg></span>
+            <div class="banner-copy">
+              <p class="banner-title">QQ 音乐需要滑块验证</p>
+              <p class="banner-desc" id="tencentBannerDesc">1 个账号正在等待处理，完成后可恢复自动选用。</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-tencent">处理验证</button>
+          </div>
+
+          <section class="card" aria-labelledby="cookieListTitle">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="cookieListTitle">凭证列表</h2>
+                <p class="card-sub" id="cookieCount">共 5 个 Cookie</p>
+              </div>
+            </div>
+            <div class="card-toolbar">
+              <label class="search-field">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <span class="sr-only">搜索 Cookie</span>
+                <input type="search" id="cookieSearch" placeholder="搜索平台、备注或 Cookie" autocomplete="off">
+              </label>
+              <div class="segmented" role="group" aria-label="按验证状态筛选">
+                <button type="button" data-cookie-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-cookie-filter="valid" aria-pressed="false">有效</button>
+                <button type="button" data-cookie-filter="invalid" aria-pressed="false">失效</button>
+                <button type="button" data-cookie-filter="unverified" aria-pressed="false">未验证</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table cookie-table">
+                <thead>
+                  <tr>
+                    <th scope="col">平台与备注</th>
+                    <th scope="col">Cookie 预览</th>
+                    <th scope="col">验证状态</th>
+                    <th scope="col">启用</th>
+                    <th scope="col">创建时间</th>
+                    <th scope="col" class="col-actions">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="cookiesBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ========== Cookie 监测 ========== -->
+        <section class="view" id="view-monitor" data-view="monitor" aria-labelledby="monitorTitle" hidden>
+          <div class="view-head">
+            <div class="view-heading">
+              <p class="eyebrow">自动化</p>
+              <h1 id="monitorTitle">Cookie 监测</h1>
+              <p class="view-desc">定时检查凭证有效性，并在异常时通过 Webhook 通知你。</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary" data-action="check-now"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>立即检查</button>
+            </div>
+          </div>
+
+          <div class="stack">
+            <section class="card metric-card" aria-labelledby="monitorOverviewTitle">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="monitorOverviewTitle">运行概况</h2>
+                  <p class="card-sub">Cookie 监测服务</p>
+                </div>
+                <span class="badge badge-success" id="monitorStateBadge"><span class="badge-dot"></span>运行中</span>
+              </div>
+              <div class="metric-strip">
+                <div class="metric">
+                  <span class="metric-label">当前状态</span>
+                  <span class="metric-value" id="monitorStatus">运行中</span>
+                  <span class="metric-sub" id="monitorStatusMeta">自动监测已启用</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">检查间隔</span>
+                  <span class="metric-value" id="monitorInterval">60 分钟</span>
+                  <span class="metric-sub">最小 5 分钟</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">检查次数</span>
+                  <span class="metric-value" id="monitorCheckCount">128</span>
+                  <span class="metric-sub">自服务启动以来</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">上次检查</span>
+                  <span class="metric-value metric-value-sm" id="monitorLastCheck">今天 14:26</span>
+                  <span class="metric-sub" id="monitorLastCheckMeta">6 分钟前</span>
+                </div>
+              </div>
+            </section>
+
+            <div class="grid-2">
+              <form class="card form-card" id="monitorForm" novalidate>
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">定时监测</h2>
+                    <p class="card-sub">按固定间隔检查全部已启用的 Cookie</p>
+                  </div>
+                </div>
+                <div class="card-body form-stack">
+                  <div class="switch-row">
+                    <div>
+                      <p class="row-title">启用定时监测</p>
+                      <p class="row-sub">关闭后仅能通过“立即检查”手动执行。</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="monitorEnabled" role="switch" aria-label="启用定时监测">
+                      <span class="switch-track"></span>
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span class="field-label">检查间隔（分钟）</span>
+                    <input class="input" type="number" id="monitorIntervalInput" min="5" max="1440" value="60" inputmode="numeric">
+                    <span class="field-hint">可设置 5 至 1440 分钟，对应最短 5 分钟、最长 24 小时。</span>
+                  </label>
+                </div>
+                <div class="card-foot">
+                  <button type="submit" class="btn btn-primary">保存设置</button>
+                </div>
+              </form>
+
+              <form class="card form-card" id="qishuiSignerForm" novalidate>
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">汽水音乐签名服务</h2>
+                    <p class="card-sub">连接独立的 qishui-signer 容器</p>
+                  </div>
+                </div>
+                <div class="card-body form-stack">
+                  <label class="field">
+                    <span class="field-label">签名接口地址</span>
+                    <input class="input" type="url" id="qishuiSignerUrl" placeholder="http://qishui-signer:8080/sign" autocomplete="off">
+                    <span class="field-hint">填写 qishui-signer 的 <code>/sign</code> 地址；留空时使用本地签名模式。</span>
+                  </label>
+                  <div class="inline-note">
+                    <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                    <p>修改签名地址后，下一次音频请求会使用新的服务。</p>
+                  </div>
+                </div>
+                <div class="card-foot">
+                  <button type="submit" class="btn btn-primary">保存签名地址</button>
+                </div>
+              </form>
+            </div>
+
+            <form class="card form-card" id="webhookForm" novalidate>
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Webhook 通知</h2>
+                  <p class="card-sub">凭证失效、VIP 变化与检查异常时推送消息</p>
+                </div>
+              </div>
+              <div class="card-body form-stack">
+                <div class="switch-row">
+                  <div>
+                    <p class="row-title">启用 Webhook 通知</p>
+                    <p class="row-sub">关闭后仍保留当前配置，但不会发送请求。</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="webhookEnabled" role="switch" aria-label="启用 Webhook 通知">
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="form-grid form-grid-3">
+                  <label class="field span-2">
+                    <span class="field-label">Webhook URL</span>
+                    <input class="input" type="url" id="webhookUrl" placeholder="https://example.com/webhook" autocomplete="off">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Content-Type</span>
+                    <select class="select" id="webhookContentType">
+                      <option value="application/json">application/json</option>
+                      <option value="application/x-www-form-urlencoded">application/x-www-form-urlencoded</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span class="field-label">自定义 Headers（JSON）</span>
+                    <textarea class="textarea mono" id="webhookHeaders" rows="4" spellcheck="false" placeholder='{"Authorization": "Bearer <token>"}'></textarea>
+                    <span class="field-hint">可选，用于添加认证等自定义请求头。</span>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Body 模板（JSON，可选）</span>
+                    <textarea class="textarea mono" id="webhookBodyTemplate" rows="4" spellcheck="false" placeholder='{"msgtype":"markdown","markdown":{"title":"{{title}}","text":"{{message}}"}}'></textarea>
+                    <span class="field-hint">留空使用默认格式；支持 <code>{{title}}</code>、<code>{{message}}</code>、<code>{{priority}}</code>、<code>{{event}}</code>、<code>{{time}}</code>。</span>
+                  </label>
+                </div>
+              </div>
+              <div class="card-foot">
+                <button type="button" class="btn btn-secondary" data-action="test-webhook">测试发送</button>
+                <button type="submit" class="btn btn-primary">保存 Webhook</button>
+              </div>
+            </form>
+
+            <section class="card" aria-labelledby="monitorHistoryTitle">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="monitorHistoryTitle">监测历史</h2>
+                  <p class="card-sub">最近 50 条监测与通知记录</p>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th scope="col">时间</th><th scope="col">类型</th><th scope="col">详情</th></tr></thead>
+                  <tbody id="monitorLogsBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ========== API Token ========== -->
+        <section class="view" id="view-tokens" data-view="tokens" aria-labelledby="tokensTitle" hidden>
+          <div class="view-head">
+            <div class="view-heading">
+              <p class="eyebrow">开发者</p>
+              <h1 id="tokensTitle">API Token</h1>
+              <p class="view-desc">为脚本与集成创建访问凭证，通过 Bearer 令牌调用管理接口。</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary" data-action="open-token"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>创建 Token</button>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="info-strip">
+              <span class="icon-tile tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+              <div>
+                <p class="row-title">使用 Authorization 请求头认证</p>
+                <p class="row-sub">在请求头中携带 <code>Authorization: Bearer &lt;token&gt;</code>，请像保管密码一样保管令牌。</p>
+              </div>
+            </div>
+
+            <section class="card" aria-labelledby="tokenListTitle">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="tokenListTitle">访问令牌</h2>
+                  <p class="card-sub" id="tokenCount">共 2 个有效令牌</p>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th scope="col">名称</th><th scope="col">Token</th><th scope="col">创建时间</th><th scope="col">最后使用</th><th scope="col">使用次数</th><th scope="col" class="col-actions">操作</th></tr>
+                  </thead>
+                  <tbody id="tokensBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ========== 操作日志 ========== -->
+        <section class="view" id="view-logs" data-view="logs" aria-labelledby="logsTitle" hidden>
+          <div class="view-head">
+            <div class="view-heading">
+              <p class="eyebrow">审计</p>
+              <h1 id="logsTitle">操作日志</h1>
+              <p class="view-desc">记录后台中每一次凭证与配置变更。</p>
+            </div>
+          </div>
+
+          <section class="card" aria-labelledby="operationLogListTitle">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="operationLogListTitle">全部记录</h2>
+                <p class="card-sub" id="operationLogCount">最近的操作活动</p>
+              </div>
+            </div>
+            <div class="card-toolbar">
+              <label class="search-field">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <span class="sr-only">搜索操作日志</span>
+                <input type="search" id="operationSearch" placeholder="搜索操作、详情或操作人" autocomplete="off">
+              </label>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th scope="col">时间</th><th scope="col">操作</th><th scope="col">详情</th><th scope="col">操作人</th></tr></thead>
+                <tbody id="logsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ========== 接口日志 ========== -->
+        <section class="view" id="view-apiLogs" data-view="apiLogs" aria-labelledby="apiLogsTitle" hidden>
+          <div class="view-head">
+            <div class="view-heading">
+              <p class="eyebrow">审计</p>
+              <h1 id="apiLogsTitle">接口日志</h1>
+              <p class="view-desc">追踪每一次接口请求的状态、耗时与返回内容。</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary" data-action="refresh-api-logs"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新</button>
+            </div>
+          </div>
+
+          <section class="card" aria-labelledby="apiLogListTitle">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="apiLogListTitle">请求记录</h2>
+                <p class="card-sub" id="apiLogCount">共 9 条接口日志</p>
+              </div>
+            </div>
+            <div class="card-toolbar">
+              <div class="segmented" role="group" aria-label="按日志级别筛选">
+                <button type="button" data-api-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-api-filter="error" aria-pressed="false">错误</button>
+                <button type="button" data-api-filter="warning" aria-pressed="false">警告</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table api-table">
+                <thead>
+                  <tr>
+                    <th scope="col">时间</th>
+                    <th scope="col">级别</th>
+                    <th scope="col">请求</th>
+                    <th scope="col">状态</th>
+                    <th scope="col">耗时</th>
+                    <th scope="col">平台</th>
+                    <th scope="col">来源 IP</th>
+                    <th scope="col" class="col-actions">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="apiLogsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ========== 用户管理 ========== -->
+        <section class="view" id="view-users" data-view="users" aria-labelledby="usersTitle" hidden>
+          <div class="view-head">
+            <div class="view-heading">
+              <p class="eyebrow">系统</p>
+              <h1 id="usersTitle">用户管理</h1>
+              <p class="view-desc">为团队分配管理员与普通用户角色。</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary" data-action="open-user"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>添加用户</button>
+            </div>
+          </div>
+
+          <section class="card" aria-labelledby="userListTitle">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="userListTitle">团队成员</h2>
+                <p class="card-sub" id="userCount">共 3 位用户</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr><th scope="col">用户</th><th scope="col">角色</th><th scope="col">创建时间</th><th scope="col">最后登录</th><th scope="col" class="col-actions">操作</th></tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ========== 设置 ========== -->
+        <section class="view" id="view-settings" data-view="settings" aria-labelledby="settingsTitle" hidden>
+          <div class="view-head">
+            <div class="view-heading">
+              <p class="eyebrow">系统</p>
+              <h1 id="settingsTitle">设置</h1>
+              <p class="view-desc">管理个人账户、安全选项与双因素认证。</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <form class="card form-card" id="profileForm" novalidate>
+              <div class="card-head">
+                <div class="card-head-row">
+                  <span class="icon-tile tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span>
+                  <div>
+                    <h2 class="card-title">个人设置</h2>
+                    <p class="card-sub">更新登录时使用的用户名</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body form-stack">
+                <label class="field">
+                  <span class="field-label">当前用户名</span>
+                  <input class="input" type="text" id="currentUsernameDisplay" disabled>
+                </label>
+                <label class="field">
+                  <span class="field-label">新用户名</span>
+                  <input class="input" type="text" id="newUsername" placeholder="留空则不修改" autocomplete="username">
+                </label>
+              </div>
+              <div class="card-foot">
+                <button type="submit" class="btn btn-primary">修改用户名</button>
+              </div>
+            </form>
+
+            <form class="card form-card" id="passwordForm" novalidate>
+              <div class="card-head">
+                <div class="card-head-row">
+                  <span class="icon-tile tone-orange"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+                  <div>
+                    <h2 class="card-title">修改密码</h2>
+                    <p class="card-sub">新密码至少 8 位</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body form-stack">
+                <label class="field">
+                  <span class="field-label">当前密码</span>
+                  <input class="input" type="password" id="oldPassword" autocomplete="current-password">
+                </label>
+                <div class="form-grid">
+                  <label class="field">
+                    <span class="field-label">新密码</span>
+                    <input class="input" type="password" id="newPassword" autocomplete="new-password">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">确认新密码</span>
+                    <input class="input" type="password" id="confirmPassword" autocomplete="new-password">
+                  </label>
+                </div>
+              </div>
+              <div class="card-foot">
+                <button type="submit" class="btn btn-primary">修改密码</button>
+              </div>
+            </form>
+
+            <form class="card form-card" id="adminPathForm" novalidate>
+              <div class="card-head">
+                <div class="card-head-row">
+                  <span class="icon-tile tone-indigo"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+                  <div>
+                    <h2 class="card-title">安全设置</h2>
+                    <p class="card-sub">自定义管理后台路径</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body form-stack">
+                <label class="field">
+                  <span class="field-label">管理后台路径</span>
+                  <input class="input mono" type="text" id="adminPathInput" placeholder="例如：secret-admin" spellcheck="false">
+                  <span class="field-hint">修改后需要重启服务才能生效。</span>
+                </label>
+              </div>
+              <div class="card-foot">
+                <button type="submit" class="btn btn-primary">保存路径</button>
+              </div>
+            </form>
+
+            <section class="card form-card" aria-labelledby="twoFactorTitle">
+              <div class="card-head">
+                <div class="card-head-row">
+                  <span class="icon-tile tone-green"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+                  <div>
+                    <h2 class="card-title" id="twoFactorTitle">双因素认证</h2>
+                    <p class="card-sub">使用 TOTP 应用保护登录</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="twoFactorDisabled">
+                  <p class="card-copy">启用后，每次登录都需要额外输入认证器生成的 6 位验证码。</p>
+                  <button type="button" class="btn btn-primary" data-action="enable-2fa">启用双因素认证</button>
+                </div>
+                <div id="twoFactorEnabled" hidden>
+                  <div class="enabled-row">
+                    <span class="badge badge-success"><span class="badge-dot"></span>已启用</span>
+                    <span class="field-hint">账户已受到额外保护</span>
+                  </div>
+                  <p class="card-copy">登录时会要求输入验证码。若更换了认证设备，请先禁用再重新设置。</p>
+                  <button type="button" class="btn btn-danger-soft" data-action="disable-2fa">禁用双因素认证</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ 登录页 ============ -->
+  <div class="login-view" id="loginView" hidden>
+    <section class="login-hero">
+      <div class="login-brand">
+        <span class="brand-mark brand-mark-lg" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.5 18.2V7l9-1.8v10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.8" cy="18.2" rx="2.9" ry="2.2" fill="currentColor"/><ellipse cx="15.8" cy="15.6" rx="2.9" ry="2.2" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Meting</span>
+          <span class="brand-sub">音乐接口控制台</span>
+        </span>
+      </div>
+      <div class="login-hero-copy">
+        <p class="eyebrow">Meting Console</p>
+        <h1><span class="hero-line">让音乐服务的每一份凭证，</span><span class="gradient-text">都井井有条。</span></h1>
+        <p class="login-lead">统一管理网易云、QQ 音乐、汽水与酷狗的登录状态，让接口持续稳定运行。</p>
+      </div>
+      <ul class="login-highlights">
+        <li><span class="icon-tile tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-cookie"></use></svg></span><div><strong>四个平台，一个视图</strong><span>凭证验证、扫码登录与 FM 优先一屏完成。</span></div></li>
+        <li><span class="icon-tile tone-green"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg></span><div><strong>异常主动通知</strong><span>定时检查 Cookie 与会员状态，通过 Webhook 推送变化。</span></div></li>
+        <li><span class="icon-tile tone-purple"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg></span><div><strong>为自动化而设计</strong><span>使用 API Token 安全接入脚本与部署流程。</span></div></li>
+      </ul>
+      <p class="login-footnote">Prototype · Apple 风格重设计</p>
+    </section>
+
+    <section class="login-panel" aria-label="登录">
+      <div class="login-card" id="loginCard">
+        <span class="brand-mark login-card-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.5 18.2V7l9-1.8v10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.8" cy="18.2" rx="2.9" ry="2.2" fill="currentColor"/><ellipse cx="15.8" cy="15.6" rx="2.9" ry="2.2" fill="currentColor"/></svg>
+        </span>
+        <h2>欢迎回来</h2>
+        <p class="login-card-lead">登录以管理 Cookie、监测与 API Token。</p>
+        <form id="loginForm" class="form-stack" novalidate>
+          <label class="field">
+            <span class="field-label">用户名</span>
+            <input class="input" type="text" id="loginUsername" placeholder="请输入用户名" autocomplete="username" required>
+          </label>
+          <label class="field">
+            <span class="field-label">密码</span>
+            <input class="input" type="password" id="loginPassword" placeholder="请输入密码" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="btn btn-primary btn-lg btn-full">登录</button>
+        </form>
+        <p class="login-demo">演示环境 · 任意账号与密码均可登录</p>
+      </div>
+
+      <div class="login-card" id="loginTwofaCard" hidden>
+        <button type="button" class="btn btn-ghost btn-sm login-back" id="loginBack"><span aria-hidden="true">←</span> 返回账号登录</button>
+        <span class="icon-tile tone-green login-card-mark"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+        <h2>双因素验证</h2>
+        <p class="login-card-lead">输入验证器应用中的 6 位验证码以继续。</p>
+        <form id="loginTwofaForm" class="form-stack" novalidate>
+          <label class="field">
+            <span class="field-label">验证码</span>
+            <input class="input code-input" type="text" id="loginTwofaCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code">
+          </label>
+          <button type="submit" class="btn btn-primary btn-lg btn-full">验证并进入</button>
+        </form>
+        <p class="login-demo">演示环境 · 输入任意 6 位数字即可</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 弹层：添加 / 编辑 Cookie ============ -->
+  <div class="modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">凭证</p>
+          <h2 id="cookieModalTitle">添加 Cookie</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <form id="cookieForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="cookieId">
+          <div class="field">
+            <span class="field-label" id="cookiePlatformLabel">平台</span>
+            <div class="platform-picker" role="radiogroup" aria-labelledby="cookiePlatformLabel">
+              <label><input class="sr-only" type="radio" name="cookiePlatform" value="netease" checked><span class="app-icon platform-netease">网</span><span>网易云</span></label>
+              <label><input class="sr-only" type="radio" name="cookiePlatform" value="tencent"><span class="app-icon platform-tencent">QQ</span><span>QQ 音乐</span></label>
+              <label><input class="sr-only" type="radio" name="cookiePlatform" value="qishui"><span class="app-icon platform-qishui">汽</span><span>汽水</span></label>
+              <label><input class="sr-only" type="radio" name="cookiePlatform" value="kugou"><span class="app-icon platform-kugou">酷</span><span>酷狗</span></label>
+            </div>
+          </div>
+          <label class="field">
+            <span class="field-label">Cookie 数据</span>
+            <textarea class="textarea mono" id="cookieData" rows="4" placeholder="请粘贴完整的 Cookie 数据" spellcheck="false" required></textarea>
+            <span class="field-hint">凭证仅保存在本机数据目录中，接口返回时不会展示完整内容。</span>
+          </label>
+          <label class="field">
+            <span class="field-label">备注</span>
+            <input class="input" type="text" id="cookieNote" placeholder="例如：主力 · 黑胶 VIP" autocomplete="off">
+          </label>
+          <div class="switch-row">
+            <div>
+              <p class="row-title">跳过在线验证</p>
+              <p class="row-sub">仅保存凭证，稍后再验证（不推荐）。</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="skipValidation" role="switch" aria-label="跳过在线验证">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="switch-row switch-row-plain">
+            <div>
+              <p class="row-title">启用此 Cookie</p>
+              <p class="row-sub">关闭后不会参与接口轮询与自动选用。</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="cookieActive" role="switch" aria-label="启用此 Cookie" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <details class="help-details">
+            <summary><span>如何获取 Cookie？</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+            <div class="help-body">
+              <div class="help-item">
+                <h3>网易云音乐</h3>
+                <ol>
+                  <li>登录 music.163.com，打开开发者工具的 Network（网络）面板。</li>
+                  <li>刷新页面并选择任意请求，在 Headers 中找到 Cookie。</li>
+                  <li>复制完整值，至少包含 <code>MUSIC_U</code> 与 <code>__csrf</code>。</li>
+                </ol>
+              </div>
+              <div class="help-item">
+                <h3>QQ 音乐</h3>
+                <ol>
+                  <li>登录 y.qq.com，打开开发者工具的 Application（应用）面板。</li>
+                  <li>在 Cookies 下找到 <code>y.qq.com</code>。</li>
+                  <li>复制 <code>uin</code> 与 <code>qqmusic_key</code>，格式为 <code>uin=…; qqmusic_key=…</code>。</li>
+                </ol>
+              </div>
+              <div class="help-item">
+                <h3>汽水音乐</h3>
+                <ol>
+                  <li>登录汽水音乐网页版，或使用本控制台的扫码登录。</li>
+                  <li>在 Application → Cookies → <code>qishui.com</code> 中复制完整 Cookie。</li>
+                  <li>至少包含 <code>sessionid</code>、<code>sessionid_ss</code>、<code>sid_guard</code> 或 <code>uid_tt</code> 之一。</li>
+                </ol>
+              </div>
+              <div class="help-item">
+                <h3>酷狗音乐</h3>
+                <ol>
+                  <li>从已登录的酷狗客户端或可信接口响应中获取凭证。</li>
+                  <li>Cookie 必须包含 <code>token</code> 与 <code>userid</code>，建议保留 <code>vip_token</code>、<code>vip_type</code>、<code>dfid</code> 与 <code>KUGOU_API_MID</code>。</li>
+                  <li>SVIP 音质会单独校验，需要额外的会员凭证。</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close>取消</button>
+          <button type="submit" class="btn btn-primary" id="cookieSubmitBtn">保存并验证</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：扫码登录 ============ -->
+  <div class="modal" id="qrLoginModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card modal-qr">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">凭证</p>
+          <h2 id="qrModalTitle">扫码登录</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="segmented segmented-full" role="group" aria-label="选择音乐平台">
+          <button type="button" data-qr-platform="netease" aria-pressed="true">网易云</button>
+          <button type="button" data-qr-platform="tencent" aria-pressed="false">QQ 音乐</button>
+          <button type="button" data-qr-platform="qishui" aria-pressed="false">汽水</button>
+          <button type="button" data-qr-platform="kugou" aria-pressed="false">酷狗</button>
+        </div>
+        <div class="qr-panel">
+          <div class="qr-frame">
+            <div class="qr-image" id="qrImage" aria-label="登录二维码"></div>
+            <span class="qr-caption">演示二维码</span>
+          </div>
+          <p class="qr-instruction" id="qrInstruction">请使用网易云音乐 App 扫码</p>
+          <p class="qr-status" id="qrStatus" role="status">正在生成二维码…</p>
+          <p class="qr-hint" id="qrHint">登录凭证仅用于获取歌曲与歌词，保存在本机数据目录中。</p>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="refresh-qr"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新二维码</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：QQ 音乐滑块验证 ============ -->
+  <div class="modal" id="tencentVerifyModal" role="dialog" aria-modal="true" aria-labelledby="tencentModalTitle">
+    <div class="modal-card modal-captcha">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">安全验证</p>
+          <h2 id="tencentModalTitle">QQ 音乐滑块验证</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="verify-account">
+          <span class="app-icon platform-tencent">QQ</span>
+          <div>
+            <p class="row-title" id="tencentAccountLabel">QQ 音乐 · SVIP</p>
+            <p class="row-sub" id="tencentAccountMeta">QQ / 微信账号 · QQ 音乐</p>
+          </div>
+        </div>
+        <div class="verify-stats">
+          <div><span>URL 获取失败</span><strong id="tencentStatsFailures">3 次</strong></div>
+          <div><span>累计滑块</span><strong id="tencentStatsSliders">2 次</strong></div>
+          <div><span>冷却状态</span><strong id="tencentStatsCooldown">未在冷却</strong></div>
+        </div>
+        <div class="captcha-stage" aria-hidden="true">
+          <span class="captcha-tag">演示验证图</span>
+          <span class="captcha-moon"></span>
+          <span class="captcha-hill captcha-hill-a"></span>
+          <span class="captcha-hill captcha-hill-b"></span>
+          <span class="captcha-piece" id="captchaPiece"></span>
+        </div>
+        <div class="slider-wrap" id="tencentSliderWrap">
+          <div class="slider-track">
+            <div class="slider-fill"></div>
+            <span class="slider-label">向右拖动滑块完成拼图</span>
+            <span class="slider-thumb" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+          </div>
+          <input class="slider-input" type="range" id="tencentSlider" min="0" max="100" step="1" value="0" aria-label="向右拖动滑块完成拼图">
+        </div>
+        <p class="verify-status" id="tencentStatus" role="status">拖动滑块，使拼图与缺口对齐。</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close>关闭</button>
+        <button type="button" class="btn btn-primary" data-action="complete-tencent" id="tencentConfirmBtn">完成并重试</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：添加 / 编辑用户 ============ -->
+  <div class="modal" id="userModal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">团队</p>
+          <h2 id="userModalTitle">添加用户</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <form id="userForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="userId">
+          <label class="field">
+            <span class="field-label">用户名</span>
+            <input class="input" type="text" id="userUsername" autocomplete="off" required>
+          </label>
+          <label class="field" id="userPasswordGroup">
+            <span class="field-label">密码</span>
+            <input class="input" type="password" id="userPassword" autocomplete="new-password">
+            <span class="field-hint">至少 8 位。编辑已有用户时留空即可保持原密码。</span>
+          </label>
+          <label class="field">
+            <span class="field-label">角色</span>
+            <select class="select" id="userRole">
+              <option value="user">普通用户</option>
+              <option value="admin">管理员</option>
+            </select>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close>取消</button>
+          <button type="submit" class="btn btn-primary" id="userSubmitBtn">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：设置双因素认证 ============ -->
+  <div class="modal" id="twoFactorSetupModal" role="dialog" aria-modal="true" aria-labelledby="twoFactorSetupTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">账户安全</p>
+          <h2 id="twoFactorSetupTitle">设置双因素认证</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="step-dots" id="twofaStepDots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
+        <div id="twofaStep1">
+          <p class="modal-text">第 1 步 · 使用 Google Authenticator、Authy 或其他 TOTP 应用扫描二维码。</p>
+          <div class="qrcode-wrap"><div class="qrcode" id="twofaQr" aria-label="双因素认证设置二维码"></div></div>
+          <div class="field">
+            <span class="field-label">手动输入密钥</span>
+            <div class="input-row">
+              <input class="input mono" type="text" id="twofaSecret" value="JBSWY3DPEHPK3PXP" aria-label="双因素认证密钥" readonly>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="copy-secret"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>复制</button>
+            </div>
+            <span class="field-hint">演示环境使用固定密钥，不会连接认证服务。</span>
+          </div>
+        </div>
+        <div id="twofaStep2" hidden>
+          <p class="modal-text">第 2 步 · 输入认证器应用中显示的 6 位验证码以完成设置。</p>
+          <label class="field">
+            <span class="field-label">验证码</span>
+            <input class="input code-input" type="text" id="twofaCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code">
+          </label>
+        </div>
+        <div id="twofaStep3" hidden>
+          <div class="success-block">
+            <span class="success-ring"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <h3>双因素认证已启用</h3>
+            <p>下次登录时，需要额外输入认证器生成的 6 位验证码。</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="twofaBack" hidden>上一步</button>
+        <button type="button" class="btn btn-secondary" id="twofaFinish" hidden>完成</button>
+        <button type="button" class="btn btn-primary" id="twofaNext">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：创建 Token ============ -->
+  <div class="modal" id="tokenModal" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">开发者</p>
+          <h2 id="tokenModalTitle">创建 API Token</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <form id="tokenForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <label class="field">
+            <span class="field-label">Token 名称</span>
+            <input class="input" type="text" id="tokenName" placeholder="例如：自动化脚本" autocomplete="off" required>
+            <span class="field-hint">使用用途明确的名称，便于日后识别与撤销。</span>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close>取消</button>
+          <button type="submit" class="btn btn-primary">创建</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：Token 已创建 ============ -->
+  <div class="modal" id="tokenShowModal" role="dialog" aria-modal="true" aria-labelledby="tokenShowTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">请妥善保存</p>
+          <h2 id="tokenShowTitle">Token 已创建</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-text">请立即复制并妥善保存此 Token。关闭后将无法再次查看完整内容。</p>
+        <div class="field">
+          <span class="field-label">Token</span>
+          <div class="input-row">
+            <input class="input mono token-value" type="text" id="createdToken" aria-label="新创建的 API Token" readonly>
+            <button type="button" class="btn btn-primary btn-sm" data-action="copy-token"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>复制</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">使用示例</span>
+          <pre class="code-block"><code>curl -H "Authorization: Bearer &lt;token&gt;" http://localhost:5677/admin/cookies</code></pre>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close>我已保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：确认操作 ============ -->
+  <div class="modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="modal-card modal-xs">
+      <div class="modal-head">
+        <span class="icon-tile tone-red" id="confirmIcon"><svg class="icon" aria-hidden="true"><use href="#i-warning"></use></svg></span>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-body confirm-body">
+        <h2 id="confirmTitle">确认操作</h2>
+        <p id="confirmMessage" class="modal-text"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close>取消</button>
+        <button type="button" class="btn btn-danger" id="confirmBtn">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 抽屉：接口日志详情 ============ -->
+  <div class="modal drawer-modal" id="logDrawer" role="dialog" aria-modal="true" aria-labelledby="logDrawerTitle">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <div>
+          <p class="modal-kicker">接口日志</p>
+          <h2 id="logDrawerTitle">请求详情</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="drawer-body" id="logDrawerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript><div class="noscript">此原型需要启用 JavaScript 才能体验交互。</div></noscript>
+</body>
+</html>

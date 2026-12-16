@@ -52,8 +52,12 @@
 git clone https://github.com/qq01-hub/Meting-API.git
 cd Meting-API
 npm install
+cp .env.example .env    # 可选：按需修改 PORT / ADMIN_PATH / ADMIN_* 等
 npm start
 ```
+
+环境变量写在项目根目录的 `.env`，启动时由 dotenv 自动加载（`serve.ts` 顶部导入）。
+进程环境变量优先于 `.env`，也可以用 `DOTENV_CONFIG_PATH=/path/to/.env` 指定其他路径。
 
 启动后可访问：
 
@@ -82,9 +86,11 @@ docker run -d \
 
 ## 📡 API 一览
 
+> 完整的接口列表、请求参数类型与响应示例见 [docs/api.html](docs/api.html)。
+
 ### 基础格式
 
-音乐接口仅供服务端接入，管理后台独立登录，以下示例仅说明参数格式，部署说明见 [服务端接入](docs/OPENMUSIC_AUTH.md)
+音乐接口仅供服务端接入，管理后台独立登录，以下示例仅说明参数格式。调用时先在管理后台「API Token」页创建令牌，再携带请求头 `Authorization: Bearer <API Token>`。
 
 ```http
 GET /api?server={平台}&type={类型}&id={资源}&quality={音质}

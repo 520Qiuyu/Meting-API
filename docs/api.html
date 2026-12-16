@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="OpenMusic-Meting-API 当前项目接口文档：音乐聚合、Cookie 管理、扫码登录、监测、Webhook、API Token 与日志接口。">
+  <title>Meting API · 接口文档</title>
+    <script src="api-theme.js"></script>
+    <link rel="stylesheet" href="api.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Meting API 文档首页">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-copy">
+        <strong>Meting API</strong>
+        <small>API Reference · v3.4.2</small>
+      </span>
+    </a>
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.5 15.5 4.2 4.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索接口、路径、参数或类型" autocomplete="off" aria-label="搜索接口">
+      <kbd>/</kbd>
+    </label>
+    <div class="topbar-tools">
+      <select id="mobileToc" class="mobile-toc" aria-label="跳转到文档分组">
+        <option value="">跳转到…</option>
+      </select>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="切换深浅色主题" title="切换主题">☾</button>
+    </div>
+    <span id="scrollProgress" class="scroll-progress" aria-hidden="true"></span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="文档目录">
+      <div class="sidebar-section">
+        <p class="sidebar-label">文档</p>
+        <a class="toc-link" href="#overview">概览</a>
+        <a class="toc-link" href="#auth-guide">接入与认证</a>
+        <a class="toc-link" href="#capabilities">音乐能力矩阵</a>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-label">接口分组</p>
+        <nav id="groupNav" aria-label="接口分组"></nav>
+      </div>
+      <p class="sidebar-note">
+        根据当前 <code>src/routes/</code>、<code>app.ts</code> 与请求类型定义整理。<br>
+        默认后台路径为 <code>/admin</code>，可用 <code>ADMIN_PATH</code> 修改。
+      </p>
+    </aside>
+
+    <main id="main-content" class="content">
+      <div class="filterbar" id="filterbar">
+        <div class="method-filters" role="group" aria-label="按请求方法筛选接口">
+          <button class="filter-chip active" type="button" data-method="ALL" aria-pressed="true">ALL</button>
+          <button class="filter-chip" type="button" data-method="GET" aria-pressed="false">GET</button>
+          <button class="filter-chip" type="button" data-method="POST" aria-pressed="false">POST</button>
+          <button class="filter-chip" type="button" data-method="PUT" aria-pressed="false">PUT</button>
+          <button class="filter-chip" type="button" data-method="DELETE" aria-pressed="false">DELETE</button>
+        </div>
+        <span id="resultCount" class="result-count">正在载入接口…</span>
+        <div class="filter-actions">
+          <button id="expandAll" class="text-button" type="button">展开全部</button>
+          <button id="collapseAll" class="text-button" type="button">收起全部</button>
+        </div>
+      </div>
+
+      <section id="overview" class="hero" aria-labelledby="pageTitle">
+        <p class="eyebrow">OPENMUSIC · METING API</p>
+        <h1 id="pageTitle">Meting API<br><span>接口文档</span></h1>
+        <p class="hero-lead">统一的多平台音乐 API、Cookie 池、扫码登录、监测与后台管理接口。文档覆盖当前项目全部路由，并为 JSON 请求体标注 TypeScript 类型。</p>
+        <div class="base-url">
+          <span class="base-label">Base URL</span>
+          <code>http://localhost:5677</code>
+          <button class="copy-inline" type="button" data-copy-text="http://localhost:5677">复制</button>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-pill"><i aria-hidden="true"></i> 当前源码实现</span>
+          <span class="meta-pill">4 个音乐平台</span>
+          <span class="meta-pill">JSON 请求体已类型化</span>
+          <span class="meta-pill">离线单文件</span>
+        </div>
+        <div class="hero-stats" aria-label="文档统计">
+          <div class="stat"><strong id="statEndpoints">62</strong><span>个 API 接口</span></div>
+          <div class="stat"><strong id="statBodyTypes">27</strong><span>个带 Body 的接口</span></div>
+          <div class="stat"><strong>4</strong><span>个音乐平台</span></div>
+          <div class="stat"><strong>3</strong><span>套凭证体系</span></div>
+        </div>
+      </section>
+
+      <section id="auth-guide" class="doc-section" aria-labelledby="authGuideTitle">
+        <div class="section-heading">
+          <p class="eyebrow">AUTHENTICATION</p>
+          <h2 id="authGuideTitle">接入与认证</h2>
+          <p>后台接口支持管理员会话或 API Token；音乐接口只接受 API Token；汽水二次验证桥接还支持二维码会话能力凭证。</p>
+        </div>
+
+        <div class="auth-grid">
+          <article class="card auth-card">
+            <h3><span class="auth-dot" aria-hidden="true"></span>管理员会话</h3>
+            <p>先调用 <code>POST /admin/login</code> 获取会话 Token，再在请求头中携带用户名和 Token。适用于接受后台会话的管理接口；<code>/api</code>、<code>/audio/qishui</code>、<code>/admin/openmusic</code>、<code>/admin/fm</code> 与 <code>/test</code> 只接受 API Token。</p>
+            <pre class="inline-code"><code>X-Auth-Username: admin
+X-Auth-Token: &lt;login data.token&gt;</code></pre>
+          </article>
+          <article class="card auth-card">
+            <h3><span class="auth-dot teal" aria-hidden="true"></span>API Token</h3>
+            <p>在后台 API Token 页面创建，明文只在创建时返回一次。用于音乐接口，也可访问接受 <code>authMiddleware</code> 的后台接口。</p>
+            <pre class="inline-code"><code>Authorization: Bearer &lt;API Token&gt;</code></pre>
+          </article>
+          <article class="card auth-card">
+            <h3><span class="auth-dot purple" aria-hidden="true"></span>汽水能力凭证</h3>
+            <p>汽水二次验证 iframe 无法携带后台认证头时，用创建二维码会话得到的 <code>key</code>（或 <code>token</code>）访问 bridge 路由。</p>
+            <pre class="inline-code"><code>{ "key": "&lt;qr-session-key&gt;" }</code></pre>
+          </article>
+        </div>
+
+        <div class="quick-grid">
+          <article class="card padded-card">
+            <h3>快速开始</h3>
+            <p>登录拿到会话 Token，再创建 API Token 并调用音乐接口。</p>
+            <div class="code-card">
+              <div class="code-head"><span>bash · 最小调用链</span><button class="copy-btn" type="button" data-copy-code>复制</button></div>
+              <pre><code># 1. 登录后台，读取 data.token
+curl -X POST 'http://localhost:5677/admin/login' \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"admin","password":"admin123"}'
+
+# 2. 用会话 Token 读取 Cookie 列表
+curl 'http://localhost:5677/admin/cookies' \
+  -H 'X-Auth-Username: admin' \
+  -H 'X-Auth-Token: &lt;SESSION_TOKEN&gt;'
+
+# 3. 用 API Token 调用音乐接口
+curl 'http://localhost:5677/api?server=netease&amp;type=url&amp;id=254059' \
+  -H 'Authorization: Bearer &lt;API_TOKEN&gt;'</code></pre>
+            </div>
+          </article>
+
+          <article class="card padded-card">
+            <h3>响应与错误约定</h3>
+            <p>后台接口通常使用统一的 JSON 包装；音乐接口成功时直接返回 Provider 结果。</p>
+            <ul class="convention-list">
+              <li><strong>后台成功响应</strong><span><code>{ "success": true, "data": ... }</code> 或仅有 <code>success</code> / <code>message</code>。</span></li>
+              <li><strong>后台失败响应</strong><span><code>{ "success": false, "error": "原因" }</code>，部分接口附带 <code>code</code>、<code>validationError</code> 等字段。</span></li>
+              <li><strong>音乐接口</strong><span>列表、对象、文本、302 或音频流直接返回；错误形如 <code>{ "error": "..." }</code> 或 <code>{ "success": false, "error": "...", "code": "..." }</code>。</span></li>
+            </ul>
+            <div class="status-row" aria-label="常见状态码">
+              <span class="status-code">400</span><p>请求参数或 JSON 格式错误</p>
+              <span class="status-code">401</span><p>缺少凭证，或会话 / API Token 无效</p>
+              <span class="status-code">403</span><p>权限不足，或音乐账号无权获取播放地址</p>
+              <span class="status-code">404</span><p>Cookie、用户、Token 或日志资源不存在</p>
+              <span class="status-code">422</span><p>账号失效，或需要先完成官方验证</p>
+              <span class="status-code">502 / 504</span><p>上游音乐服务失败 / 超时</p>
+              <span class="status-code">503</span><p>Cookie 池暂无可用账号</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="type-callout">
+          <span class="callout-mark" aria-hidden="true">TS</span>
+          <div>
+            <h3>请求体类型标注方式</h3>
+            <p>Hono 的 <code>Hono&lt;AppEnv&gt;</code> 泛型只约束 <code>c.get()</code> / <code>c.set()</code> 的 Variables，不会像 Koa 的 Context 泛型那样自动推导请求体。当前项目把所有请求体类型集中在 <code>src/types/requests.ts</code>，并在路由中写 <code>c.req.json&lt;T&gt;()</code>；泛型 T 会直接推导后续解构字段。</p>
+            <pre><code>const body = await c.req.json&lt;AdminLoginBody&gt;();
+const { username, password, code } = body;
+// username: string; password: string; code?: string</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities" class="doc-section" aria-labelledby="capabilitiesTitle">
+        <div class="section-heading">
+          <p class="eyebrow">CAPABILITIES</p>
+          <h2 id="capabilitiesTitle">音乐能力矩阵</h2>
+          <p><code>GET /api</code> 和 <code>GET /admin/openmusic</code> 的 <code>type</code> 支持范围由各平台 Provider 决定。</p>
+        </div>
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>type</th><th>说明</th><th>网易云音乐</th><th>QQ 音乐</th><th>汽水音乐</th><th>酷狗音乐</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>url</code></td><td>播放地址</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td></tr>
+                <tr><td><code>song</code></td><td>歌曲详情</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td></tr>
+                <tr><td><code>playlist</code></td><td>歌单</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td></tr>
+                <tr><td><code>search</code></td><td>歌曲搜索</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td></tr>
+                <tr><td><code>search_playlist</code></td><td>歌单搜索</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td></tr>
+                <tr><td><code>lrc</code> / <code>pic</code></td><td>歌词 / 封面</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td></tr>
+                <tr><td><code>fm</code></td><td>私人漫游</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td><td class="support-yes">✓</td></tr>
+                <tr><td><code>artist</code></td><td>歌手歌曲</td><td class="support-yes">✓</td><td class="support-no">—</td><td class="support-no">—</td><td class="support-no">—</td></tr>
+                <tr><td><code>dj</code></td><td>电台节目</td><td class="support-yes">✓</td><td class="support-no">—</td><td class="support-no">—</td><td class="support-no">—</td></tr>
+                <tr><td><code>dj_detail</code></td><td>电台详情</td><td class="support-yes">✓</td><td class="support-no">—</td><td class="support-no">—</td><td class="support-no">—</td></tr>
+                <tr><td><code>djprogram</code></td><td>电台单集</td><td class="support-yes">✓</td><td class="support-no">—</td><td class="support-no">—</td><td class="support-no">—</td></tr>
+                <tr><td><code>dj_hot</code></td><td>热门电台</td><td class="support-yes">✓</td><td class="support-no">—</td><td class="support-no">—</td><td class="support-no">—</td></tr>
+                <tr><td><code>search_dj</code></td><td>电台搜索</td><td class="support-yes">✓</td><td class="support-no">—</td><td class="support-no">—</td><td class="support-no">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid-two">
+          <article class="card padded-card">
+            <h3>quality 合法取值</h3>
+            <p>仅对 <code>type=url</code> 生效；不在列表内的值返回 400。</p>
+            <ul class="quality-list">
+              <li><strong>网易云</strong><code>128 / standard / higher / 320 / exhigh / flac / lossless / hires / jyeffect / sky / jymaster / dolby</code></li>
+              <li><strong>QQ 音乐</strong><code>128 / standard / 320 / exhigh / flac / lossless / atmos / master</code></li>
+              <li><strong>汽水音乐</strong><code>128 / standard / 320 / exhigh / studio / atmos / flac / lossless</code></li>
+              <li><strong>酷狗音乐</strong><code>128 / standard / 320 / exhigh / flac / lossless / hires / atmos / master / viper_atmos / viper_tape / viper_clear / viper_hifi / acappella / multitrack</code></li>
+            </ul>
+          </article>
+          <article class="card note-card">
+            <h3>分页与账号策略</h3>
+            <p><code>limit</code>（1-100）、<code>page</code>（≥1）和 <code>offset</code>（≥0）只作用于网易云的 <code>search</code> / <code>dj</code>；显式 <code>offset</code> 优先于 <code>page</code>。不传时保持旧行为：搜索返回前 30 条，电台按每页 100 条读取。</p>
+            <p>账号选择优先级：共享 SVIP &gt; 基础账号 &gt; 共享 VIP/免费账号；<code>type=url</code> 从具备目标音质权益的账号中轮换。请求带 <code>X-OpenMusic-Cookie</code> 时始终使用该 Cookie，不启用自动切号或 FM 优先策略。</p>
+            <p>QQ 音乐触发滑块验证时会暂停该账号 1 小时；取链失败会在同一次请求中尝试其他可用账号。</p>
+          </article>
+        </div>
+      </section>
+
+      <div id="endpointGroups"></div>
+      <div id="noResults" class="no-results" hidden>
+        <strong>没有匹配的接口</strong>
+        换一个关键词，或把请求方法筛选切回 ALL。
+      </div>
+
+      <footer class="footer">
+        <p>OpenMusic-Meting-API API Reference · 根据当前路由与类型定义整理。管理后台页面入口为 <code>/{ADMIN_PATH}</code>（默认 <code>/admin</code>），不在 JSON API 列表中。</p>
+      </footer>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="回到顶部" hidden>↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="api-data.js"></script>
+  <script src="api.js"></script>
+</body>
+</html>

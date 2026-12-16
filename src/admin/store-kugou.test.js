@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import store from './store.js'
+import store from '../store/index.ts'
 
 describe('酷狗 Cookie 格式校验', () => {
     it('接受包含 token 和 userid 的酷狗 Cookie', () => {

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Hono } from 'hono'
-import { adminRoutes } from './api.js'
-import store from './store.js'
+import adminRoutes from '../routes/admin/index.ts'
+import store from '../store/index.ts'
 import Providers from '../providers/index.js'
 import cookieMonitor, { isFmPriorityCookie } from './cookie-monitor.js'
 import { validateCookie } from './cookie-validator.js'
@@ -14,7 +14,7 @@ const authHeaders = {
 }
 
 const createApp = () => {
-    store.config = { openmusicAuthEnabled: false }
+    store.config = {}
     vi.spyOn(store, 'validateApiToken').mockReturnValue({
         valid: true,
         tokenData: { createdBy: 'test-admin' },
@@ -31,7 +31,7 @@ const createApp = () => {
             })
         }
     })
-    adminRoutes(app)
+    app.route('/admin', adminRoutes)
     return app
 }
 

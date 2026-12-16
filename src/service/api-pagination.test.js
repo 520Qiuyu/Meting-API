@@ -4,7 +4,7 @@ import api from './api.js'
 import { request } from '../providers/netease/util.js'
 
 vi.mock('../providers/netease/util.js', async () => ({ ...await vi.importActual('../providers/netease/util.js'), request: vi.fn() }))
-vi.mock('../admin/store.js', () => ({ default: {}, selectRequestCookie: cookie => cookie }))
+vi.mock('../store/index.ts', () => ({ default: {} }))
 
 const app = new Hono().get('/api', api)
 const queryApi = query => app.request(`/api?server=netease&id=test&${query}`, { headers: { 'X-OpenMusic-Cookie': 'test-cookie' } })

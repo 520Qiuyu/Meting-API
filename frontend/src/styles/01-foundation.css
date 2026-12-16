@@ -1,0 +1,342 @@
+﻿/* ==========================================================================
+   Meting Console 路 Apple 椋庢牸閲嶈璁″師鍨?   浠?src/admin/page.js 涓哄師鍨嬶紝閲嶆柊璁捐瑙嗚銆佹潗璐ㄤ笌浜や簰銆?   涓婚鑹诧細Apple 绯荤粺钃濄€佺豢銆佹銆佺孩銆佺传銆?   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --bg: #f5f5f7;
+  --text: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #8e8e93;
+
+  --accent: #007aff;
+  --accent-strong: #0066d6;
+  --accent-soft: rgba(0, 122, 255, 0.1);
+  --accent-top: #2b96ff;
+  --accent-bottom: #0071e3;
+  --accent-border: rgba(0, 102, 214, 0.9);
+  --accent-glow: rgba(0, 122, 255, 0.55);
+  --focus-ring: rgba(0, 122, 255, 0.28);
+
+  --blue: #007aff;
+  --blue-ink: #0066d6;
+  --blue-soft: rgba(0, 122, 255, 0.11);
+  --green: #34c759;
+  --green-ink: #248a3d;
+  --green-soft: rgba(52, 199, 89, 0.14);
+  --orange: #ff9500;
+  --orange-ink: #b25000;
+  --orange-soft: rgba(255, 149, 0, 0.14);
+  --red: #ff3b30;
+  --red-ink: #d70015;
+  --red-soft: rgba(255, 59, 48, 0.12);
+  --purple: #af52de;
+  --purple-ink: #8944ab;
+  --purple-soft: rgba(175, 82, 222, 0.12);
+  --indigo: #5856d6;
+  --indigo-ink: #4d4bbd;
+  --indigo-soft: rgba(88, 86, 214, 0.12);
+  --teal: #30b0c7;
+  --teal-ink: #0071a4;
+  --teal-soft: rgba(48, 176, 199, 0.14);
+
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --fill: rgba(118, 118, 128, 0.09);
+  --fill-strong: rgba(118, 118, 128, 0.16);
+  --code-bg: rgba(118, 118, 128, 0.075);
+  --sidebar-bg: rgba(236, 236, 241, 0.64);
+  --topbar-bg: rgba(245, 245, 247, 0.68);
+  --topbar-fade: rgba(0, 0, 0, 0.055);
+  --modal-bg: rgba(250, 250, 252, 0.84);
+  --modal-border: rgba(255, 255, 255, 0.68);
+  --toast-bg: rgba(255, 255, 255, 0.8);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --card-shadow: 0 1px 1px rgba(0, 0, 0, 0.03), 0 16px 40px -26px rgba(0, 0, 0, 0.24);
+  --modal-shadow: 0 40px 100px -28px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.06);
+  --btn-highlight: rgba(255, 255, 255, 0.72);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.64);
+  --btn-secondary-bg-hover: rgba(255, 255, 255, 0.86);
+  --btn-secondary-border: rgba(60, 60, 67, 0.12);
+  --segmented-bg: rgba(118, 118, 128, 0.12);
+  --segmented-thumb: #ffffff;
+  --thumb-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --switch-off: rgba(120, 120, 128, 0.26);
+  --input-bg: rgba(255, 255, 255, 0.7);
+  --input-bg-focus: #ffffff;
+  --input-border: rgba(60, 60, 67, 0.15);
+  --input-border-hover: rgba(60, 60, 67, 0.26);
+  --separator: rgba(60, 60, 67, 0.12);
+  --separator-soft: rgba(60, 60, 67, 0.07);
+  --border-hairline: rgba(60, 60, 67, 0.1);
+  --row-hover: rgba(0, 0, 0, 0.026);
+  --scrim: rgba(34, 34, 40, 0.28);
+  --scrollbar-thumb: rgba(60, 60, 67, 0.22);
+
+  --ambient-a: rgba(0, 122, 255, 0.15);
+  --ambient-b: rgba(175, 82, 222, 0.11);
+  --ambient-c: rgba(48, 176, 199, 0.11);
+  --gradient-text: linear-gradient(110deg, #007aff 0%, #6d6af5 52%, #af52de 100%);
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+
+  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 11px;
+  --sidebar-w: 264px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #070709;
+  --text: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #86868b;
+
+  --accent: #0a84ff;
+  --accent-strong: #56a9ff;
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --accent-top: #2f97ff;
+  --accent-bottom: #0474e6;
+  --accent-border: rgba(10, 132, 255, 0.9);
+  --accent-glow: rgba(10, 132, 255, 0.45);
+  --focus-ring: rgba(10, 132, 255, 0.35);
+
+  --blue: #0a84ff;
+  --blue-ink: #6cb4ff;
+  --blue-soft: rgba(10, 132, 255, 0.18);
+  --green: #30d158;
+  --green-ink: #4cd964;
+  --green-soft: rgba(48, 209, 88, 0.16);
+  --orange: #ff9f0a;
+  --orange-ink: #ffb340;
+  --orange-soft: rgba(255, 159, 10, 0.16);
+  --red: #ff453a;
+  --red-ink: #ff6961;
+  --red-soft: rgba(255, 69, 58, 0.17);
+  --purple: #bf5af2;
+  --purple-ink: #d18bff;
+  --purple-soft: rgba(191, 90, 242, 0.17);
+  --indigo: #5e5ce6;
+  --indigo-ink: #a3a1ff;
+  --indigo-soft: rgba(94, 92, 230, 0.18);
+  --teal: #64d2ff;
+  --teal-ink: #7ad8ff;
+  --teal-soft: rgba(100, 210, 255, 0.15);
+
+  --surface: rgba(28, 28, 30, 0.62);
+  --surface-strong: rgba(38, 38, 42, 0.9);
+  --surface-solid: #1c1c1e;
+  --fill: rgba(120, 120, 128, 0.2);
+  --fill-strong: rgba(120, 120, 128, 0.3);
+  --code-bg: rgba(0, 0, 0, 0.28);
+  --sidebar-bg: rgba(22, 22, 24, 0.66);
+  --topbar-bg: rgba(10, 10, 12, 0.64);
+  --topbar-fade: rgba(0, 0, 0, 0.4);
+  --modal-bg: rgba(32, 32, 36, 0.84);
+  --modal-border: rgba(255, 255, 255, 0.11);
+  --toast-bg: rgba(44, 44, 48, 0.84);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --card-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 22px 50px -30px rgba(0, 0, 0, 0.85);
+  --modal-shadow: 0 40px 110px -24px rgba(0, 0, 0, 0.85);
+  --btn-highlight: rgba(255, 255, 255, 0.06);
+  --btn-secondary-bg: rgba(120, 120, 128, 0.24);
+  --btn-secondary-bg-hover: rgba(120, 120, 128, 0.34);
+  --btn-secondary-border: rgba(255, 255, 255, 0.12);
+  --segmented-bg: rgba(120, 120, 128, 0.22);
+  --segmented-thumb: #636366;
+  --thumb-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --switch-off: rgba(120, 120, 128, 0.4);
+  --input-bg: rgba(255, 255, 255, 0.055);
+  --input-bg-focus: rgba(255, 255, 255, 0.085);
+  --input-border: rgba(255, 255, 255, 0.13);
+  --input-border-hover: rgba(255, 255, 255, 0.24);
+  --separator: rgba(255, 255, 255, 0.13);
+  --separator-soft: rgba(255, 255, 255, 0.075);
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --row-hover: rgba(255, 255, 255, 0.035);
+  --scrim: rgba(0, 0, 0, 0.52);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+
+  --ambient-a: rgba(10, 132, 255, 0.22);
+  --ambient-b: rgba(191, 90, 242, 0.15);
+  --ambient-c: rgba(100, 210, 255, 0.11);
+  --gradient-text: linear-gradient(110deg, #4aa8ff 0%, #9d8cff 52%, #d68bff 100%);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 720px at 8% -10%, var(--ambient-a), transparent 62%),
+    radial-gradient(920px 640px at 100% 0%, var(--ambient-b), transparent 58%),
+    radial-gradient(1000px 700px at 45% 110%, var(--ambient-c), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+}
+
+h1, h2, h3, h4, p {
+  overflow-wrap: break-word;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 99px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 400;
+  padding: 9px 14px;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--accent-bottom);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.noscript {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 500;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-hairline);
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   3. App shell
+   -------------------------------------------------------------------------- */
